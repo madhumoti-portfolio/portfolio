@@ -1,1 +1,414 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Creative Portfolio</title>
+
+<style>
+:root {
+  --navy: #172B50;
+  --cream: #F2EBDD;
+  --red: #D94A36;
+  --black: #191919;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: Arial, sans-serif;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 7%;
+  border-bottom: 1px solid #d5cdbd;
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--navy);
+  letter-spacing: -1px;
+}
+
+nav a {
+  color: var(--black);
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 100px 8% 90px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-label {
+  color: #F0A18E;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 10vw, 125px);
+  line-height: .92;
+  letter-spacing: -7px;
+  text-transform: uppercase;
+}
+
+.hero h1 span {
+  color: var(--red);
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-top: 55px;
+  gap: 20px;
+}
+
+.hero-bottom p {
+  max-width: 400px;
+  line-height: 1.7;
+  color: #dedede;
+}
+
+.hero-bottom a {
+  background: var(--red);
+  color: white;
+  padding: 15px 23px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.section {
+  padding: 85px 8%;
+}
+
+.section-tag {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.section h2 {
+  font-size: clamp(35px, 6vw, 65px);
+  color: var(--navy);
+  letter-spacing: -3px;
+  margin-bottom: 35px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.about p {
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.about-art {
+  background: var(--red);
+  color: white;
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  font-size: 42px;
+  font-weight: 900;
+  text-align: center;
+  transform: rotate(2deg);
+}
+
+.projects {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.projects h2 {
+  color: var(--cream);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.project {
+  background: var(--cream);
+  color: var(--black);
+  padding: 20px;
+  transition: transform .25s;
+}
+
+.project:hover {
+  transform: translateY(-6px);
+}
+
+.project-art {
+  min-height: 210px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  font-size: 35px;
+  font-weight: 900;
+}
+
+.art-one { background: var(--red); color: white; }
+.art-two { background: #E4C9A8; color: var(--navy); }
+.art-three { background: #D6D8D0; color: var(--navy); }
+.art-four { background: #252525; color: var(--cream); }
+
+.project h3 {
+  margin-top: 18px;
+  font-size: 22px;
+}
+
+.project p {
+  margin-top: 9px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.project small {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--red);
+  font-weight: bold;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skills span {
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  padding: 14px 20px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.contact {
+  background: var(--red);
+  color: white;
+  text-align: center;
+}
+
+.contact h2 {
+  color: white;
+  font-size: clamp(45px, 8vw, 90px);
+}
+
+.contact p {
+  margin: 15px 0 30px;
+}
+
+.contact a {
+  color: white;
+  margin: 10px;
+  font-weight: bold;
+}
+
+footer {
+  background: var(--black);
+  color: white;
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+@media(max-width: 650px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  nav a {
+    margin-left: 8px;
+  }
+
+  .hero {
+    padding: 75px 7%;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  .hero-bottom {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .about, .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 65px 7%;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">YOUR NAME.</div>
+  <div>
+    <a href="#about">ABOUT</a>
+    <a href="#work">WORK</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-label">MARKETING · CREATIVITY · STORYTELLING</div>
+  <h1>Ideas into<br><span>Impact.</span></h1>
+
+  <div class="hero-bottom">
+    <p>
+      A curious mind exploring the intersection of
+      marketing, communication, creativity and meaningful ideas.
+    </p>
+    <a href="#work">EXPLORE MY WORK ↗</a>
+  </div>
+</header>
+
+<section class="section" id="about">
+  <div class="section-tag">01 / A LITTLE ABOUT ME</div>
+  <div class="about">
+    <div>
+      <h2>Curious by nature. Creative by choice.</h2>
+      <p>
+        I'm a marketing student and creative thinker
+        interested in building ideas that connect with
+        people. From digital campaigns to community
+        engagement, I enjoy turning thoughts into
+        meaningful experiences.
+      </p>
+    </div>
+    <div class="about-art">
+      THINK.<br>CREATE.<br>CONNECT.
+    </div>
+  </div>
+</section>
+
+<section class="section projects" id="work">
+  <div class="section-tag">02 / SELECTED WORK</div>
+  <h2>Things I've<br>put into motion.</h2>
+
+  <div class="project-grid">
+
+    <article class="project">
+      <div class="project-art art-one">THE<br>CAMPAIGN.</div>
+      <h3>ScholarSync</h3>
+      <p>
+        Digital marketing, content creation and
+        campaign communication for student recruitment.
+      </p>
+      <small>DIGITAL MARKETING · CONTENT</small>
+    </article>
+
+    <article class="project">
+      <div class="project-art art-two">GOOD<br>FOOD. GOOD<br>STORIES.</div>
+      <h3>Restaurant Campaigns</h3>
+      <p>
+        Social media management, creative planning
+        and brand communication for a restaurant.
+      </p>
+      <small>BRANDING · SOCIAL MEDIA</small>
+    </article>
+
+    <article class="project">
+      <div class="project-art art-three">YOUTH<br>IN ACTION.</div>
+      <h3>Kashful Foundation</h3>
+      <p>
+        Youth engagement, creative communication
+        and community-focused initiatives.
+      </p>
+      <small>COMMUNICATION · VOLUNTEERING</small>
+    </article>
+
+    <article class="project">
+      <div class="project-art art-four">THINK<br>BEYOND.</div>
+      <h3>Academic Projects</h3>
+      <p>
+        Marketing research, strategic thinking,
+        branding and consumer insights.
+      </p>
+      <small>RESEARCH · STRATEGY</small>
+    </article>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-tag">03 / WHAT I BRING</div>
+  <h2>My creative toolkit.</h2>
+  <div class="skills">
+    <span>Digital Marketing</span>
+    <span>Content Creation</span>
+    <span>Social Media</span>
+    <span>Brand Strategy</span>
+    <span>Communication</span>
+    <span>Market Research</span>
+    <span>Creative Writing</span>
+    <span>Campaign Planning</span>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="section-tag">04 / THE NEXT CHAPTER</div>
+  <h2>LET'S<br>CONNECT.</h2>
+  <p>Have an idea? Let's make something meaningful.</p>
+  <a href="https://www.linkedin.com/">LINKEDIN ↗</a>
+  <a href="mailto:YOUR_EMAIL@example.com">EMAIL ↗</a>
+</section>
+
+<footer>
+  <span>© 2026 YOUR NAME.</span>
+  <span>MADE WITH CURIOSITY.</span>
+</footer>
+
+</body>
+</html>
+
