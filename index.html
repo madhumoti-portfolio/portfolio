@@ -2,413 +2,668 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Creative Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madhumoti | Marketing & Creative Portfolio</title>
+  <meta name="description" content="Madhumoti's marketing, storytelling and creative portfolio.">
 
-<style>
-:root {
-  --navy: #172B50;
-  --cream: #F2EBDD;
-  --red: #D94A36;
-  --black: #191919;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+  <style>
+    :root {
+      --navy: #172B50;
+      --cream: #F2EBDD;
+      --red: #D94A36;
+      --ink: #191919;
+      --white: #fffdf8;
+    }
 
-html {
-  scroll-behavior: smooth;
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-body {
-  background: var(--cream);
-  color: var(--black);
-  font-family: Arial, sans-serif;
-}
+    html { scroll-behavior: smooth; }
 
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 7%;
-  border-bottom: 1px solid #d5cdbd;
-}
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
 
-.logo {
-  font-weight: 900;
-  font-size: 22px;
-  color: var(--navy);
-  letter-spacing: -1px;
-}
+    a { color: inherit; text-decoration: none; }
 
-nav a {
-  color: var(--black);
-  text-decoration: none;
-  margin-left: 22px;
-  font-size: 13px;
-  font-weight: bold;
-}
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 7%;
+      border-bottom: 1px solid rgba(25,25,25,.18);
+    }
 
-.hero {
-  background: var(--navy);
-  color: var(--cream);
-  padding: 100px 8% 90px;
-  position: relative;
-  overflow: hidden;
-}
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
 
-.hero-label {
-  color: #F0A18E;
-  letter-spacing: 3px;
-  font-size: 12px;
-  margin-bottom: 30px;
-}
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
 
-.hero h1 {
-  font-size: clamp(55px, 10vw, 125px);
-  line-height: .92;
-  letter-spacing: -7px;
-  text-transform: uppercase;
-}
+    .hero {
+      min-height: 680px;
+      padding: 100px 7% 85px;
+      background: var(--navy);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
 
-.hero h1 span {
-  color: var(--red);
-}
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
 
-.hero-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-top: 55px;
-  gap: 20px;
-}
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(65px, 10.5vw, 145px);
+      line-height: .91;
+      letter-spacing: -5px;
+      margin-top: 55px;
+      max-width: 950px;
+      position: relative;
+      z-index: 2;
+    }
 
-.hero-bottom p {
-  max-width: 400px;
-  line-height: 1.7;
-  color: #dedede;
-}
+    .hero h1 span {
+      color: var(--red);
+      font-style: italic;
+    }
 
-.hero-bottom a {
-  background: var(--red);
-  color: white;
-  padding: 15px 23px;
-  text-decoration: none;
-  font-weight: bold;
-}
+    .hero-script {
+      font-family: 'Bodoni Moda', serif;
+      font-style: italic;
+      font-size: clamp(40px, 7vw, 90px);
+      color: var(--cream);
+      text-align: right;
+      margin-top: -4px;
+      margin-right: 5%;
+      position: relative;
+      z-index: 2;
+    }
 
-.section {
-  padding: 85px 8%;
-}
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-top: 65px;
+      gap: 30px;
+    }
 
-.section-tag {
-  color: var(--red);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 18px;
-}
+    .hero-bottom p {
+      max-width: 350px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #e4dfd4;
+    }
 
-.section h2 {
-  font-size: clamp(35px, 6vw, 65px);
-  color: var(--navy);
-  letter-spacing: -3px;
-  margin-bottom: 35px;
-}
+    .circle {
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      background: var(--red);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 10px;
+      line-height: 1.5;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transform: rotate(-12deg);
+    }
 
-.about {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  align-items: center;
-}
+    .section {
+      padding: 105px 7%;
+    }
 
-.about p {
-  line-height: 1.9;
-  font-size: 16px;
-}
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 28px;
+    }
 
-.about-art {
-  background: var(--red);
-  color: white;
-  min-height: 270px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 35px;
-  font-size: 42px;
-  font-weight: 900;
-  text-align: center;
-  transform: rotate(2deg);
-}
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 70px;
+      align-items: start;
+    }
 
-.projects {
-  background: var(--navy);
-  color: var(--cream);
-}
+    .about h2, .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(45px, 6vw, 76px);
+      line-height: 1.05;
+      font-weight: 500;
+    }
 
-.projects h2 {
-  color: var(--cream);
-}
+    .about h2 em {
+      color: var(--red);
+    }
 
-.project-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-}
+    .about-copy {
+      font-size: 17px;
+      line-height: 1.9;
+      max-width: 650px;
+    }
 
-.project {
-  background: var(--cream);
-  color: var(--black);
-  padding: 20px;
-  transition: transform .25s;
-}
+    .about-copy strong { color: var(--navy); }
 
-.project:hover {
-  transform: translateY(-6px);
-}
+    .about-note {
+      margin-top: 30px;
+      padding: 20px 25px;
+      border-left: 3px solid var(--red);
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      font-style: italic;
+      color: var(--navy);
+    }
 
-.project-art {
-  min-height: 210px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 20px;
-  font-size: 35px;
-  font-weight: 900;
-}
+    .work {
+      background: var(--navy);
+      color: var(--cream);
+    }
 
-.art-one { background: var(--red); color: white; }
-.art-two { background: #E4C9A8; color: var(--navy); }
-.art-three { background: #D6D8D0; color: var(--navy); }
-.art-four { background: #252525; color: var(--cream); }
+    .work .section-label { color: #f18a76; }
 
-.project h3 {
-  margin-top: 18px;
-  font-size: 22px;
-}
+    .work-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 65px;
+    }
 
-.project p {
-  margin-top: 9px;
-  line-height: 1.6;
-  font-size: 14px;
-}
+    .work-intro p {
+      max-width: 300px;
+      line-height: 1.7;
+      font-size: 13px;
+      color: #d4d8df;
+    }
 
-.project small {
-  display: inline-block;
-  margin-top: 14px;
-  color: var(--red);
-  font-weight: bold;
-}
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+      padding: 45px 0;
+      border-top: 1px solid rgba(242,235,221,.25);
+    }
 
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
+    .project:nth-child(even) .project-art { order: 2; }
 
-.skills span {
-  border: 1px solid var(--navy);
-  color: var(--navy);
-  padding: 14px 20px;
-  font-weight: bold;
-  font-size: 13px;
-}
+    .project-art {
+      min-height: 350px;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
 
-.contact {
-  background: var(--red);
-  color: white;
-  text-align: center;
-}
+    .art-red { background: var(--red); color: var(--cream); }
+    .art-cream { background: var(--cream); color: var(--navy); }
+    .art-blue { background: #344d75; color: var(--cream); }
+    .art-black { background: #242424; color: var(--cream); }
 
-.contact h2 {
-  color: white;
-  font-size: clamp(45px, 8vw, 90px);
-}
+    .art-top {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
 
-.contact p {
-  margin: 15px 0 30px;
-}
+    .art-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(43px, 6vw, 76px);
+      line-height: .95;
+      position: relative;
+      z-index: 1;
+    }
 
-.contact a {
-  color: white;
-  margin: 10px;
-  font-weight: bold;
-}
+    .art-title em {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 500;
+    }
 
-footer {
-  background: var(--black);
-  color: white;
-  padding: 25px 8%;
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-}
+    .art-bottom {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
 
-@media(max-width: 650px) {
-  nav {
-    flex-wrap: wrap;
-    gap: 18px;
-  }
+    .project-number {
+      color: #f18a76;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
 
-  nav a {
-    margin-left: 8px;
-  }
+    .project-copy h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
 
-  .hero {
-    padding: 75px 7%;
-  }
+    .project-copy p {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #d6dbe3;
+      margin-bottom: 22px;
+    }
 
-  .hero h1 {
-    letter-spacing: -3px;
-  }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-  .hero-bottom {
-    flex-direction: column;
-    align-items: start;
-  }
+    .tag {
+      border: 1px solid rgba(242,235,221,.5);
+      padding: 8px 12px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
 
-  .about, .project-grid {
-    grid-template-columns: 1fr;
-  }
+    .experience {
+      background: var(--red);
+      color: var(--cream);
+    }
 
-  .section {
-    padding: 65px 7%;
-  }
+    .experience .section-label { color: var(--cream); }
 
-  footer {
-    flex-direction: column;
-    gap: 10px;
-  }
-}
-</style>
+    .experience-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 70px;
+    }
+
+    .experience h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(45px, 6vw, 75px);
+      line-height: 1;
+      font-weight: 500;
+    }
+
+    .experience-item {
+      padding: 25px 0;
+      border-top: 1px solid rgba(242,235,221,.5);
+    }
+
+    .experience-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .experience-item p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #fff0e8;
+    }
+
+    .skills {
+      background: var(--cream);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 45px;
+    }
+
+    .skill {
+      min-height: 155px;
+      padding: 22px;
+      background: var(--white);
+      border: 1px solid rgba(25,25,25,.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .skill:nth-child(2), .skill:nth-child(7) {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    .skill:nth-child(4), .skill:nth-child(5) {
+      background: var(--red);
+      color: var(--cream);
+    }
+
+    .skill span {
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .skill h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .contact {
+      background: var(--navy);
+      color: var(--cream);
+      text-align: center;
+      padding: 115px 7%;
+    }
+
+    .contact .section-label { color: #f18a76; }
+
+    .contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(55px, 10vw, 125px);
+      line-height: .95;
+      font-weight: 500;
+      margin: 25px 0;
+    }
+
+    .contact h2 em {
+      color: var(--red);
+    }
+
+    .contact p {
+      font-size: 14px;
+      color: #d4d8df;
+      margin-bottom: 35px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-links a {
+      padding: 14px 22px;
+      border: 1px solid var(--cream);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    .contact-links a:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    footer {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 700px) {
+      .nav { padding: 20px 6%; }
+      .nav-links { gap: 12px; font-size: 9px; }
+      .hero { padding: 85px 6%; min-height: 600px; }
+      .hero h1 { letter-spacing: -3px; }
+      .hero-bottom { align-items: start; }
+      .circle { width: 85px; height: 85px; flex-shrink: 0; }
+      .section { padding: 75px 6%; }
+      .about, .experience-layout { grid-template-columns: 1fr; gap: 35px; }
+      .work-intro { display: block; }
+      .work-intro p { margin-top: 20px; }
+      .project { grid-template-columns: 1fr; gap: 30px; }
+      .project:nth-child(even) .project-art { order: 0; }
+      .project-art { min-height: 290px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { flex-direction: column; }
+    }
+  </style>
 </head>
 
 <body>
 
-<nav>
-  <div class="logo">YOUR NAME.</div>
-  <div>
-    <a href="#about">ABOUT</a>
-    <a href="#work">WORK</a>
-    <a href="#contact">CONTACT</a>
-  </div>
-</nav>
+  <nav class="nav">
+    <a class="logo" href="#">Madhumoti.</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
 
-<header class="hero">
-  <div class="hero-label">MARKETING · CREATIVITY · STORYTELLING</div>
-  <h1>Ideas into<br><span>Impact.</span></h1>
+  <header class="hero">
+    <div class="eyebrow">Marketing · Creativity · Communication</div>
 
-  <div class="hero-bottom">
-    <p>
-      A curious mind exploring the intersection of
-      marketing, communication, creativity and meaningful ideas.
-    </p>
-    <a href="#work">EXPLORE MY WORK ↗</a>
-  </div>
-</header>
+    <h1>BIG IDEAS.<br><span>BOLD STORIES.</span></h1>
+    <div class="hero-script">Marketing that moves.</div>
 
-<section class="section" id="about">
-  <div class="section-tag">01 / A LITTLE ABOUT ME</div>
-  <div class="about">
+    <div class="hero-bottom">
+      <p>
+        I turn ideas into stories, stories into conversations,
+        and conversations into meaningful connections.
+        Welcome to my creative world.
+      </p>
+      <div class="circle">SCROLL<br>TO EXPLORE<br>↓</div>
+    </div>
+  </header>
+
+  <section class="section about" id="about">
     <div>
-      <h2>Curious by nature. Creative by choice.</h2>
+      <div class="section-label">01 / A little introduction</div>
+      <h2>Curious mind.<br><em>Creative energy.</em></h2>
+    </div>
+
+    <div class="about-copy">
       <p>
-        I'm a marketing student and creative thinker
-        interested in building ideas that connect with
-        people. From digital campaigns to community
-        engagement, I enjoy turning thoughts into
-        meaningful experiences.
+        I'm Madhumoti, a marketing student with an interest in
+        <strong>brand storytelling, digital communication and creative strategy.</strong>
+        I enjoy finding the human side of a brand and turning it into
+        ideas people can connect with.
+      </p>
+      <br>
+      <p>
+        From social media campaigns to community-led initiatives and
+        academic brand projects, I love exploring how communication
+        can create both attention and impact.
+      </p>
+      <div class="about-note">
+        "Good marketing doesn't just get noticed. It makes people feel something."
+      </div>
+    </div>
+  </section>
+
+  <section class="section work" id="work">
+    <div class="section-label">02 / Selected work</div>
+
+    <div class="work-intro">
+      <h2 class="section-heading">Ideas in<br>action.</h2>
+      <p>
+        A collection of campaigns, creative projects and experiences
+        that reflect my approach to marketing and communication.
       </p>
     </div>
-    <div class="about-art">
-      THINK.<br>CREATE.<br>CONNECT.
+
+    <div class="project">
+      <div class="project-art art-red">
+        <div class="art-top">01 / Digital Marketing</div>
+        <div class="art-title">A story<br>worth <em>sharing.</em></div>
+        <div class="art-bottom">ScholarSync · Campaign work</div>
+      </div>
+      <div class="project-copy">
+        <div class="project-number">PROJECT 01</div>
+        <h3>ScholarSync</h3>
+        <p>
+          Initiated and led the creation of social media content
+          materials for a student consultancy campaign. Worked on
+          videos, photography and social posts to communicate
+          opportunities and connect with prospective students.
+          The Spring 2026 intake saw 50% more students than the
+          previous Fall intake.
+        </p>
+        <div class="tags">
+          <span class="tag">Content Strategy</span>
+          <span class="tag">Social Media</span>
+          <span class="tag">Campaign Planning</span>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
 
-<section class="section projects" id="work">
-  <div class="section-tag">02 / SELECTED WORK</div>
-  <h2>Things I've<br>put into motion.</h2>
+    <div class="project">
+      <div class="project-art art-cream">
+        <div class="art-top">02 / Brand Communication</div>
+        <div class="art-title">Little<br><em>Window.</em></div>
+        <div class="art-bottom">Red Window Café · Academic project</div>
+      </div>
+      <div class="project-copy">
+        <div class="project-number">PROJECT 02</div>
+        <h3>Red Window Café</h3>
+        <p>
+          Developed a café marketing concept built around a student-friendly
+          experience. The idea included a dedicated student corner,
+          breakfast platters and sustainability initiatives.
+          The communication direction focused on Gen Z audiences
+          through TikTok, Instagram and Snapchat.
+        </p>
+        <div class="tags">
+          <span class="tag">Brand Strategy</span>
+          <span class="tag">IMC</span>
+          <span class="tag">Sustainability</span>
+        </div>
+      </div>
+    </div>
 
-  <div class="project-grid">
+    <div class="project">
+      <div class="project-art art-blue">
+        <div class="art-top">03 / Community & Advocacy</div>
+        <div class="art-title">Voices<br>into <em>action.</em></div>
+        <div class="art-bottom">Kashful Foundation · Volunteering</div>
+      </div>
+      <div class="project-copy">
+        <div class="project-number">PROJECT 03</div>
+        <h3>Kashful Foundation</h3>
+        <p>
+          Contributed to youth-focused initiatives including Click Right,
+          Digital Democracy and Artivism Sunday. Also helped create
+          64 posters representing concerns from 64 districts of
+          Bangladesh as part of a climate action campaign and rally.
+        </p>
+        <div class="tags">
+          <span class="tag">Youth Engagement</span>
+          <span class="tag">Advocacy</span>
+          <span class="tag">Communication</span>
+        </div>
+      </div>
+    </div>
 
-    <article class="project">
-      <div class="project-art art-one">THE<br>CAMPAIGN.</div>
-      <h3>ScholarSync</h3>
-      <p>
-        Digital marketing, content creation and
-        campaign communication for student recruitment.
-      </p>
-      <small>DIGITAL MARKETING · CONTENT</small>
-    </article>
+    <div class="project">
+      <div class="project-art art-black">
+        <div class="art-top">04 / Creative Exploration</div>
+        <div class="art-title">Ideas<br>meet <em>insight.</em></div>
+        <div class="art-bottom">Academic & research projects</div>
+      </div>
+      <div class="project-copy">
+        <div class="project-number">PROJECT 04</div>
+        <h3>Beyond the Brief</h3>
+        <p>
+          Academic explorations across branding, consumer behaviour,
+          product strategy and sustainable marketing. These projects
+          helped me connect classroom concepts with practical
+          marketing challenges.
+        </p>
+        <div class="tags">
+          <span class="tag">Research</span>
+          <span class="tag">Consumer Behaviour</span>
+          <span class="tag">Marketing Strategy</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <article class="project">
-      <div class="project-art art-two">GOOD<br>FOOD. GOOD<br>STORIES.</div>
-      <h3>Restaurant Campaigns</h3>
-      <p>
-        Social media management, creative planning
-        and brand communication for a restaurant.
-      </p>
-      <small>BRANDING · SOCIAL MEDIA</small>
-    </article>
+  <section class="section experience">
+    <div class="section-label">03 / Experience & involvement</div>
+    <div class="experience-layout">
+      <h2>Learning<br>by doing.</h2>
+      <div>
+        <div class="experience-item">
+          <h3>ScholarSync</h3>
+          <p>Marketing campaign content and social media communication.</p>
+        </div>
+        <div class="experience-item">
+          <h3>Kashful Foundation</h3>
+          <p>Volunteer engagement, youth initiatives and community communication.</p>
+        </div>
+        <div class="experience-item">
+          <h3>NSU Marketing & Communications</h3>
+          <p>Social media design and content team involvement with student community engagement.</p>
+        </div>
+        <div class="experience-item">
+          <h3>Restaurant Social Media</h3>
+          <p>Content planning and social media management for restaurant communication.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <article class="project">
-      <div class="project-art art-three">YOUTH<br>IN ACTION.</div>
-      <h3>Kashful Foundation</h3>
-      <p>
-        Youth engagement, creative communication
-        and community-focused initiatives.
-      </p>
-      <small>COMMUNICATION · VOLUNTEERING</small>
-    </article>
+  <section class="section skills" id="skills">
+    <div class="section-label">04 / The creative toolkit</div>
+    <h2 class="section-heading">Things I love<br><em>working with.</em></h2>
 
-    <article class="project">
-      <div class="project-art art-four">THINK<br>BEYOND.</div>
-      <h3>Academic Projects</h3>
-      <p>
-        Marketing research, strategic thinking,
-        branding and consumer insights.
-      </p>
-      <small>RESEARCH · STRATEGY</small>
-    </article>
+    <div class="skills-grid">
+      <div class="skill"><span>01</span><h3>Brand Storytelling</h3></div>
+      <div class="skill"><span>02</span><h3>Content Strategy</h3></div>
+      <div class="skill"><span>03</span><h3>Social Media</h3></div>
+      <div class="skill"><span>04</span><h3>Campaign Planning</h3></div>
+      <div class="skill"><span>05</span><h3>Creative Direction</h3></div>
+      <div class="skill"><span>06</span><h3>Research</h3></div>
+      <div class="skill"><span>07</span><h3>Communication</h3></div>
+      <div class="skill"><span>08</span><h3>Marketing Strategy</h3></div>
+    </div>
+  </section>
 
-  </div>
-</section>
+  <section class="contact" id="contact">
+    <div class="section-label">05 / The next chapter</div>
+    <h2>LET'S MAKE<br><em>something</em><br>MATTER.</h2>
+    <p>Have a project, an idea or an opportunity? Let's connect.</p>
 
-<section class="section">
-  <div class="section-tag">03 / WHAT I BRING</div>
-  <h2>My creative toolkit.</h2>
-  <div class="skills">
-    <span>Digital Marketing</span>
-    <span>Content Creation</span>
-    <span>Social Media</span>
-    <span>Brand Strategy</span>
-    <span>Communication</span>
-    <span>Market Research</span>
-    <span>Creative Writing</span>
-    <span>Campaign Planning</span>
-  </div>
-</section>
+    <div class="contact-links">
+      <!-- Replace the example email and LinkedIn URL with your real details -->
+      <a href="mailto:your-email@example.com">Email me</a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </section>
 
-<section class="section contact" id="contact">
-  <div class="section-tag">04 / THE NEXT CHAPTER</div>
-  <h2>LET'S<br>CONNECT.</h2>
-  <p>Have an idea? Let's make something meaningful.</p>
-  <a href="https://www.linkedin.com/">LINKEDIN ↗</a>
-  <a href="mailto:YOUR_EMAIL@example.com">EMAIL ↗</a>
-</section>
-
-<footer>
-  <span>© 2026 YOUR NAME.</span>
-  <span>MADE WITH CURIOSITY.</span>
-</footer>
+  <footer>
+    <span>© 2026 Madhumoti</span>
+    <span>Made with curiosity & creativity.</span>
+  </footer>
 
 </body>
 </html>
-
