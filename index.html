@@ -2,668 +2,468 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Madhumoti | Marketing & Creative Portfolio</title>
-  <meta name="description" content="Madhumoti's marketing, storytelling and creative portfolio.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --navy: #172B50;
-      --cream: #F2EBDD;
-      --red: #D94A36;
-      --ink: #191919;
-      --white: #fffdf8;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--cream);
-      color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 7%;
-      border-bottom: 1px solid rgba(25,25,25,.18);
-    }
-
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      font-weight: 700;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .hero {
-      min-height: 680px;
-      padding: 100px 7% 85px;
-      background: var(--navy);
-      color: var(--cream);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(65px, 10.5vw, 145px);
-      line-height: .91;
-      letter-spacing: -5px;
-      margin-top: 55px;
-      max-width: 950px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero h1 span {
-      color: var(--red);
-      font-style: italic;
-    }
-
-    .hero-script {
-      font-family: 'Bodoni Moda', serif;
-      font-style: italic;
-      font-size: clamp(40px, 7vw, 90px);
-      color: var(--cream);
-      text-align: right;
-      margin-top: -4px;
-      margin-right: 5%;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      margin-top: 65px;
-      gap: 30px;
-    }
-
-    .hero-bottom p {
-      max-width: 350px;
-      font-size: 14px;
-      line-height: 1.8;
-      color: #e4dfd4;
-    }
-
-    .circle {
-      width: 115px;
-      height: 115px;
-      border-radius: 50%;
-      background: var(--red);
-      color: var(--cream);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 10px;
-      line-height: 1.5;
-      font-weight: 700;
-      letter-spacing: 1px;
-      transform: rotate(-12deg);
-    }
-
-    .section {
-      padding: 105px 7%;
-    }
-
-    .section-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-weight: 700;
-      color: var(--red);
-      margin-bottom: 28px;
-    }
-
-    .about {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 70px;
-      align-items: start;
-    }
-
-    .about h2, .section-heading {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(45px, 6vw, 76px);
-      line-height: 1.05;
-      font-weight: 500;
-    }
-
-    .about h2 em {
-      color: var(--red);
-    }
-
-    .about-copy {
-      font-size: 17px;
-      line-height: 1.9;
-      max-width: 650px;
-    }
-
-    .about-copy strong { color: var(--navy); }
-
-    .about-note {
-      margin-top: 30px;
-      padding: 20px 25px;
-      border-left: 3px solid var(--red);
-      font-family: 'Playfair Display', serif;
-      font-size: 23px;
-      font-style: italic;
-      color: var(--navy);
-    }
-
-    .work {
-      background: var(--navy);
-      color: var(--cream);
-    }
-
-    .work .section-label { color: #f18a76; }
-
-    .work-intro {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 30px;
-      margin-bottom: 65px;
-    }
-
-    .work-intro p {
-      max-width: 300px;
-      line-height: 1.7;
-      font-size: 13px;
-      color: #d4d8df;
-    }
-
-    .project {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 55px;
-      align-items: center;
-      padding: 45px 0;
-      border-top: 1px solid rgba(242,235,221,.25);
-    }
-
-    .project:nth-child(even) .project-art { order: 2; }
-
-    .project-art {
-      min-height: 350px;
-      padding: 35px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .art-red { background: var(--red); color: var(--cream); }
-    .art-cream { background: var(--cream); color: var(--navy); }
-    .art-blue { background: #344d75; color: var(--cream); }
-    .art-black { background: #242424; color: var(--cream); }
-
-    .art-top {
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .art-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(43px, 6vw, 76px);
-      line-height: .95;
-      position: relative;
-      z-index: 1;
-    }
-
-    .art-title em {
-      font-family: 'Bodoni Moda', serif;
-      font-weight: 500;
-    }
-
-    .art-bottom {
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .project-number {
-      color: #f18a76;
-      font-size: 11px;
-      letter-spacing: 2px;
-      margin-bottom: 20px;
-    }
-
-    .project-copy h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 38px;
-      font-weight: 500;
-      margin-bottom: 18px;
-    }
-
-    .project-copy p {
-      font-size: 14px;
-      line-height: 1.9;
-      color: #d6dbe3;
-      margin-bottom: 22px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tag {
-      border: 1px solid rgba(242,235,221,.5);
-      padding: 8px 12px;
-      font-size: 9px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .experience {
-      background: var(--red);
-      color: var(--cream);
-    }
-
-    .experience .section-label { color: var(--cream); }
-
-    .experience-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 70px;
-    }
-
-    .experience h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(45px, 6vw, 75px);
-      line-height: 1;
-      font-weight: 500;
-    }
-
-    .experience-item {
-      padding: 25px 0;
-      border-top: 1px solid rgba(242,235,221,.5);
-    }
-
-    .experience-item h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 27px;
-      margin-bottom: 8px;
-    }
-
-    .experience-item p {
-      font-size: 13px;
-      line-height: 1.8;
-      color: #fff0e8;
-    }
-
-    .skills {
-      background: var(--cream);
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 45px;
-    }
-
-    .skill {
-      min-height: 155px;
-      padding: 22px;
-      background: var(--white);
-      border: 1px solid rgba(25,25,25,.12);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .skill:nth-child(2), .skill:nth-child(7) {
-      background: var(--navy);
-      color: var(--cream);
-    }
-
-    .skill:nth-child(4), .skill:nth-child(5) {
-      background: var(--red);
-      color: var(--cream);
-    }
-
-    .skill span {
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
-
-    .skill h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 23px;
-      font-weight: 500;
-    }
-
-    .contact {
-      background: var(--navy);
-      color: var(--cream);
-      text-align: center;
-      padding: 115px 7%;
-    }
-
-    .contact .section-label { color: #f18a76; }
-
-    .contact h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(55px, 10vw, 125px);
-      line-height: .95;
-      font-weight: 500;
-      margin: 25px 0;
-    }
-
-    .contact h2 em {
-      color: var(--red);
-    }
-
-    .contact p {
-      font-size: 14px;
-      color: #d4d8df;
-      margin-bottom: 35px;
-    }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .contact-links a {
-      padding: 14px 22px;
-      border: 1px solid var(--cream);
-      font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      transition: .2s;
-    }
-
-    .contact-links a:hover {
-      background: var(--red);
-      border-color: var(--red);
-    }
-
-    footer {
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      font-size: 10px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    @media (max-width: 700px) {
-      .nav { padding: 20px 6%; }
-      .nav-links { gap: 12px; font-size: 9px; }
-      .hero { padding: 85px 6%; min-height: 600px; }
-      .hero h1 { letter-spacing: -3px; }
-      .hero-bottom { align-items: start; }
-      .circle { width: 85px; height: 85px; flex-shrink: 0; }
-      .section { padding: 75px 6%; }
-      .about, .experience-layout { grid-template-columns: 1fr; gap: 35px; }
-      .work-intro { display: block; }
-      .work-intro p { margin-top: 20px; }
-      .project { grid-template-columns: 1fr; gap: 30px; }
-      .project:nth-child(even) .project-art { order: 0; }
-      .project-art { min-height: 290px; }
-      .skills-grid { grid-template-columns: repeat(2, 1fr); }
-      footer { flex-direction: column; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhumoti | Marketing Portfolio</title>
+<meta name="description" content="Madhumoti's portfolio in marketing, creative communication and brand storytelling.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#172B50;
+  --cream:#F2EBDD;
+  --red:#D94A36;
+  --ink:#191919;
+  --white:#fffdf8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #19191930}
+.logo{font:700 25px 'Playfair Display',serif}
+.nav-links{display:flex;gap:25px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.hero{background:var(--navy);color:var(--cream);padding:85px 7% 75px;position:relative;overflow:hidden}
+.eyebrow,.label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:45px;align-items:center;margin-top:55px}
+.hero h1{font:500 clamp(65px,10vw,140px)/.9 'Playfair Display',serif;letter-spacing:-5px}
+.hero h1 em{color:var(--red)}
+.hero-script{font:italic clamp(36px,5vw,68px) 'Bodoni Moda',serif;margin-top:20px}
+.portrait{height:510px;max-width:390px;justify-self:end;position:relative}
+.portrait img{object-position:center 30%;border:9px solid var(--cream)}
+.portrait-note{position:absolute;bottom:20px;left:-55px;background:var(--red);color:white;padding:17px 20px;font:italic 22px 'Playfair Display',serif;transform:rotate(-5deg)}
+.hero-bottom{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-top:50px}
+.hero-bottom p{max-width:430px;font-size:14px;line-height:1.9;color:#dedfe5}
+.scroll{font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.section{padding:100px 7%}
+.label{color:var(--red);margin-bottom:25px}
+.heading{font:500 clamp(43px,6vw,76px)/1.05 'Playfair Display',serif}
+.heading em{color:var(--red)}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:75px}
+.about-copy{font-size:15px;line-height:2}
+.about-copy p+p{margin-top:18px}
+.quote{font:italic 25px 'Playfair Display',serif;color:var(--navy);border-left:3px solid var(--red);padding:15px 22px;margin-top:25px}
+.work{background:var(--navy);color:var(--cream)}
+.work .label{color:#f18a76}
+.work-intro{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:55px}
+.work-intro p{max-width:330px;color:#d4d8df;font-size:13px;line-height:1.8}
+.project{padding:55px 0;border-top:1px solid #ffffff40}
+.project-head{display:flex;justify-content:space-between;gap:20px;align-items:start;margin-bottom:30px}
+.project-number{color:#f18a76;font-size:10px;letter-spacing:2px}
+.project h3{font:500 clamp(35px,5vw,57px) 'Playfair Display',serif;margin-top:10px}
+.project-subtitle{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#c9cfda;margin-top:10px}
+.project-description{max-width:720px;color:#e0e2e8;font-size:14px;line-height:1.9;margin:25px 0}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photo-grid img{height:330px}
+.photo-wide{grid-column:1/-1}
+.photo-wide img{height:430px}
+.photo-caption{font-size:10px;letter-spacing:1px;color:#cbd0d8;margin-top:9px;text-transform:uppercase}
+.project-layout{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.project-art{min-height:330px;padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+.art-red{background:var(--red)}
+.art-cream{background:var(--cream);color:var(--navy)}
+.art-blue{background:#344d75}
+.art-black{background:#242424}
+.art-title{font:500 clamp(42px,6vw,75px)/.95 'Playfair Display',serif}
+.art-title em{font-family:'Bodoni Moda',serif}
+.project-copy{font-size:14px;line-height:1.9;color:#e0e2e8}
+.project-copy p+p{margin-top:14px}
+.project-copy strong{color:white}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{border:1px solid #ffffff65;padding:8px 11px;font-size:9px;text-transform:uppercase;letter-spacing:1px}
+.video-frame{width:100%;margin-top:25px;background:#101010}
+.video-frame video{width:100%;max-height:520px;display:block}
+.video-note{font-size:11px;color:#cbd0d8;margin-top:8px}
+.case-study{background:var(--cream);color:var(--ink)}
+.case-study .label{color:var(--red)}
+.case-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.case-intro{font-size:14px;line-height:1.9;margin-top:25px}
+.case-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.meta{padding:17px;background:var(--white);border:1px solid #19191918}
+.meta small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--red);margin-bottom:8px}
+.meta strong{font:500 19px 'Playfair Display',serif}
+.case-block{padding:55px 0;border-top:1px solid #19191930;margin-top:55px}
+.case-block h3{font:500 34px 'Playfair Display',serif;margin-bottom:18px}
+.case-block p{font-size:14px;line-height:1.9;max-width:800px}
+.case-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:25px}
+.case-card{background:var(--navy);color:var(--cream);padding:24px;min-height:180px}
+.case-card span{font-size:10px;color:#f18a76;letter-spacing:2px}
+.case-card h4{font:500 23px 'Playfair Display',serif;margin:20px 0 10px}
+.case-card p{font-size:12px;line-height:1.7;color:#d8dce3}
+.storyboard{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+.story{background:#fffdf8;padding:22px;border:1px solid #19191915}
+.story h4{font:500 20px 'Playfair Display',serif;margin-bottom:9px}
+.story p{font-size:12px;line-height:1.8}
+.disclaimer{font-size:11px;color:#655f57;margin-top:20px;font-style:italic}
+.experience{background:var(--red);color:var(--cream)}
+.experience .label{color:var(--cream)}
+.experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+.experience-item{border-top:1px solid #ffffff70;padding:22px 0}
+.experience-item h3{font:500 27px 'Playfair Display',serif;margin-bottom:8px}
+.experience-item p{font-size:13px;line-height:1.8}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.skill{min-height:140px;background:var(--white);padding:20px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #19191915}
+.skill:nth-child(2),.skill:nth-child(7){background:var(--navy);color:var(--cream)}
+.skill:nth-child(4),.skill:nth-child(5){background:var(--red);color:var(--cream)}
+.skill span{font-size:10px;letter-spacing:2px}
+.skill h3{font:500 22px 'Playfair Display',serif}
+.contact{background:var(--navy);color:var(--cream);text-align:center;padding:110px 7%}
+.contact .label{color:#f18a76}
+.contact h2{font:500 clamp(55px,10vw,120px)/.95 'Playfair Display',serif;margin:25px 0}
+.contact h2 em{color:var(--red)}
+.contact p{font-size:13px;color:#d4d8df;margin-bottom:30px}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.contact-links a{border:1px solid var(--cream);padding:14px 22px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.contact-links a:hover{background:var(--red);border-color:var(--red)}
+footer{display:flex;justify-content:space-between;padding:22px 7%;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+@media(max-width:750px){
+ .nav{padding:18px 6%}.nav-links{gap:12px;font-size:8px}
+ .hero{padding:65px 6%}.hero-grid{grid-template-columns:1fr;gap:30px}
+ .hero h1{letter-spacing:-3px}.portrait{height:430px;width:85%;justify-self:center}
+ .portrait-note{left:-20px}.hero-bottom{align-items:start}
+ .section{padding:70px 6%}.about-grid,.case-top,.experience-grid{grid-template-columns:1fr;gap:30px}
+ .work-intro{display:block}.work-intro p{margin-top:20px}
+ .project-layout{grid-template-columns:1fr;gap:25px}
+ .photo-grid{grid-template-columns:1fr}
+ .photo-grid img{height:auto;max-height:420px;object-fit:contain}
+ .case-cards{grid-template-columns:1fr}.storyboard{grid-template-columns:1fr}
+ .skills-grid{grid-template-columns:1fr 1fr}
+ footer{flex-direction:column;gap:10px}
+}
+</style>
 </head>
 
 <body>
 
-  <nav class="nav">
-    <a class="logo" href="#">Madhumoti.</a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
+<nav class="nav">
+  <a class="logo" href="#">Madhumoti.</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Projects</a>
+    <a href="#red-window">Case study</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-  <header class="hero">
-    <div class="eyebrow">Marketing · Creativity · Communication</div>
-
-    <h1>BIG IDEAS.<br><span>BOLD STORIES.</span></h1>
-    <div class="hero-script">Marketing that moves.</div>
-
-    <div class="hero-bottom">
-      <p>
-        I turn ideas into stories, stories into conversations,
-        and conversations into meaningful connections.
-        Welcome to my creative world.
-      </p>
-      <div class="circle">SCROLL<br>TO EXPLORE<br>↓</div>
-    </div>
-  </header>
-
-  <section class="section about" id="about">
+<header class="hero">
+  <div class="eyebrow">Marketing · Creativity · Communication</div>
+  <div class="hero-grid">
     <div>
-      <div class="section-label">01 / A little introduction</div>
-      <h2>Curious mind.<br><em>Creative energy.</em></h2>
+      <h1>BIG IDEAS.<br><em>BOLD STORIES.</em></h1>
+      <div class="hero-script">Marketing that moves.</div>
     </div>
+    <div class="portrait">
+      <img src="images/madhumoti.jpg.png" alt="Madhumoti portrait">
+      <div class="portrait-note">Ideas into impact.</div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <p>I explore the space where marketing, creativity and human connection meet. From digital campaigns to community-led initiatives, I enjoy turning ideas into stories people can connect with.</p>
+    <div class="scroll">Scroll to explore ↓</div>
+  </div>
+</header>
 
+<section class="section" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="label">01 / About me</div>
+      <h2 class="heading">Curious mind.<br><em>Creative energy.</em></h2>
+    </div>
     <div class="about-copy">
-      <p>
-        I'm Madhumoti, a marketing student with an interest in
-        <strong>brand storytelling, digital communication and creative strategy.</strong>
-        I enjoy finding the human side of a brand and turning it into
-        ideas people can connect with.
-      </p>
-      <br>
-      <p>
-        From social media campaigns to community-led initiatives and
-        academic brand projects, I love exploring how communication
-        can create both attention and impact.
-      </p>
-      <div class="about-note">
-        "Good marketing doesn't just get noticed. It makes people feel something."
-      </div>
+      <p>I'm Madhumoti, a marketing student interested in brand storytelling, digital communication, content strategy and creative campaign development.</p>
+      <p>I enjoy understanding audiences, finding the right message and thinking about how a brand can build meaningful connections. My experiences span academic marketing projects, digital content, youth engagement and community initiatives.</p>
+      <div class="quote">"Good marketing doesn't just get noticed. It gives people a reason to care."</div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section work" id="work">
-    <div class="section-label">02 / Selected work</div>
+<section class="section work" id="work">
+  <div class="label">02 / Selected work</div>
+  <div class="work-intro">
+    <h2 class="heading">Ideas in<br>action.</h2>
+    <p>Three different spaces, three different challenges — connected by communication, creativity and audience understanding.</p>
+  </div>
 
-    <div class="work-intro">
-      <h2 class="section-heading">Ideas in<br>action.</h2>
-      <p>
-        A collection of campaigns, creative projects and experiences
-        that reflect my approach to marketing and communication.
-      </p>
-    </div>
-
-    <div class="project">
-      <div class="project-art art-red">
-        <div class="art-top">01 / Digital Marketing</div>
-        <div class="art-title">A story<br>worth <em>sharing.</em></div>
-        <div class="art-bottom">ScholarSync · Campaign work</div>
-      </div>
-      <div class="project-copy">
-        <div class="project-number">PROJECT 01</div>
-        <h3>ScholarSync</h3>
-        <p>
-          Initiated and led the creation of social media content
-          materials for a student consultancy campaign. Worked on
-          videos, photography and social posts to communicate
-          opportunities and connect with prospective students.
-          The Spring 2026 intake saw 50% more students than the
-          previous Fall intake.
-        </p>
-        <div class="tags">
-          <span class="tag">Content Strategy</span>
-          <span class="tag">Social Media</span>
-          <span class="tag">Campaign Planning</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-art art-cream">
-        <div class="art-top">02 / Brand Communication</div>
-        <div class="art-title">Little<br><em>Window.</em></div>
-        <div class="art-bottom">Red Window Café · Academic project</div>
-      </div>
-      <div class="project-copy">
-        <div class="project-number">PROJECT 02</div>
-        <h3>Red Window Café</h3>
-        <p>
-          Developed a café marketing concept built around a student-friendly
-          experience. The idea included a dedicated student corner,
-          breakfast platters and sustainability initiatives.
-          The communication direction focused on Gen Z audiences
-          through TikTok, Instagram and Snapchat.
-        </p>
-        <div class="tags">
-          <span class="tag">Brand Strategy</span>
-          <span class="tag">IMC</span>
-          <span class="tag">Sustainability</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-art art-blue">
-        <div class="art-top">03 / Community & Advocacy</div>
-        <div class="art-title">Voices<br>into <em>action.</em></div>
-        <div class="art-bottom">Kashful Foundation · Volunteering</div>
-      </div>
-      <div class="project-copy">
-        <div class="project-number">PROJECT 03</div>
-        <h3>Kashful Foundation</h3>
-        <p>
-          Contributed to youth-focused initiatives including Click Right,
-          Digital Democracy and Artivism Sunday. Also helped create
-          64 posters representing concerns from 64 districts of
-          Bangladesh as part of a climate action campaign and rally.
-        </p>
-        <div class="tags">
-          <span class="tag">Youth Engagement</span>
-          <span class="tag">Advocacy</span>
-          <span class="tag">Communication</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-art art-black">
-        <div class="art-top">04 / Creative Exploration</div>
-        <div class="art-title">Ideas<br>meet <em>insight.</em></div>
-        <div class="art-bottom">Academic & research projects</div>
-      </div>
-      <div class="project-copy">
-        <div class="project-number">PROJECT 04</div>
-        <h3>Beyond the Brief</h3>
-        <p>
-          Academic explorations across branding, consumer behaviour,
-          product strategy and sustainable marketing. These projects
-          helped me connect classroom concepts with practical
-          marketing challenges.
-        </p>
-        <div class="tags">
-          <span class="tag">Research</span>
-          <span class="tag">Consumer Behaviour</span>
-          <span class="tag">Marketing Strategy</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section experience">
-    <div class="section-label">03 / Experience & involvement</div>
-    <div class="experience-layout">
-      <h2>Learning<br>by doing.</h2>
+  <article class="project">
+    <div class="project-head">
       <div>
-        <div class="experience-item">
-          <h3>ScholarSync</h3>
-          <p>Marketing campaign content and social media communication.</p>
-        </div>
-        <div class="experience-item">
-          <h3>Kashful Foundation</h3>
-          <p>Volunteer engagement, youth initiatives and community communication.</p>
-        </div>
-        <div class="experience-item">
-          <h3>NSU Marketing & Communications</h3>
-          <p>Social media design and content team involvement with student community engagement.</p>
-        </div>
-        <div class="experience-item">
-          <h3>Restaurant Social Media</h3>
-          <p>Content planning and social media management for restaurant communication.</p>
+        <div class="project-number">PROJECT 01 / HOT PLATE</div>
+        <h3>Turning match days<br>into moments.</h3>
+        <div class="project-subtitle">FIFA World Cup campaign · Digital marketing</div>
+      </div>
+    </div>
+
+    <div class="project-layout">
+      <div class="project-art art-black">
+        <div class="eyebrow">Hot Plate · Steak House & Music Café</div>
+        <div class="art-title">FOOTBALL.<br>FOOD.<br><em>FEELING.</em></div>
+        <div class="eyebrow">A match-day campaign</div>
+      </div>
+      <div class="project-copy">
+        <p>The FIFA World Cup campaign brought together football, food and live-match experiences to promote Hot Plate's match-day offer.</p>
+        <p>My contribution included campaign content creation and digital marketing activities, including promotional communication, internal team posts, audience selection and location-based planning.</p>
+        <p><strong>Campaign focus:</strong> communicating the match experience and offer in a way that could connect with football audiences and potential café visitors.</p>
+        <div class="tags">
+          <span class="tag">Video content</span>
+          <span class="tag">Social media</span>
+          <span class="tag">Audience targeting</span>
+          <span class="tag">Location planning</span>
+          <span class="tag">Internal marketing</span>
         </div>
       </div>
     </div>
-  </section>
 
-  <section class="section skills" id="skills">
-    <div class="section-label">04 / The creative toolkit</div>
-    <h2 class="section-heading">Things I love<br><em>working with.</em></h2>
-
-    <div class="skills-grid">
-      <div class="skill"><span>01</span><h3>Brand Storytelling</h3></div>
-      <div class="skill"><span>02</span><h3>Content Strategy</h3></div>
-      <div class="skill"><span>03</span><h3>Social Media</h3></div>
-      <div class="skill"><span>04</span><h3>Campaign Planning</h3></div>
-      <div class="skill"><span>05</span><h3>Creative Direction</h3></div>
-      <div class="skill"><span>06</span><h3>Research</h3></div>
-      <div class="skill"><span>07</span><h3>Communication</h3></div>
-      <div class="skill"><span>08</span><h3>Marketing Strategy</h3></div>
+    <div class="photo-grid" style="margin-top:35px">
+      <div>
+        <img src="images/hotplate-fifa.jpg.jpeg" alt="Hot Plate FIFA World Cup match-day promotional post">
+        <div class="photo-caption">Match-day promotional creative</div>
+      </div>
+      <div class="project-art art-red">
+        <div class="eyebrow">Campaign message</div>
+        <div class="art-title">WORLD CUP<br><em>EXCITEMENT</em><br>IS ON.</div>
+        <div class="eyebrow">Food · Football · Fun</div>
+      </div>
     </div>
-  </section>
 
-  <section class="contact" id="contact">
-    <div class="section-label">05 / The next chapter</div>
-    <h2>LET'S MAKE<br><em>something</em><br>MATTER.</h2>
-    <p>Have a project, an idea or an opportunity? Let's connect.</p>
-
-    <div class="contact-links">
-      <!-- Replace the example email and LinkedIn URL with your real details -->
-      <a href="mailto:your-email@example.com">Email me</a>
-      <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <div class="video-frame">
+      <video controls playsinline preload="metadata">
+        <source src="images/hotplate-fifa.mp4" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
     </div>
-  </section>
+    <div class="video-note">Campaign video — the video file can be added to the images folder when ready.</div>
+  </article>
 
-  <footer>
-    <span>© 2026 Madhumoti</span>
-    <span>Made with curiosity & creativity.</span>
-  </footer>
+  <article class="project">
+    <div class="project-head">
+      <div>
+        <div class="project-number">PROJECT 02 / KASHFUL FOUNDATION</div>
+        <h3>Creativity with<br>a cause.</h3>
+        <div class="project-subtitle">Community engagement · Creative advocacy · Climate learning</div>
+      </div>
+    </div>
+
+    <p class="project-description">My volunteering experience with Kashful Foundation involved youth-focused activities, creative expression and community engagement. The projects connected art and storytelling with conversations around equality, digital awareness and climate learning.</p>
+
+    <div class="photo-grid">
+      <div>
+        <img src="images/kashful-confluence.jpg.png" alt="Kashful Foundation Equality Confluence creative installation collage">
+        <div class="photo-caption">Equality Confluence — art, storytelling and creative resistance</div>
+      </div>
+      <div>
+        <img src="images/kashful-climate.jpg.png" alt="Kashful Foundation climate learning activities">
+        <div class="photo-caption">Climate learning — gamified activities and creative curriculum</div>
+      </div>
+    </div>
+
+    <div class="case-cards">
+      <div class="case-card">
+        <span>01 / EQUALITY</span>
+        <h4>Equality Confluence</h4>
+        <p>Creative expression through art, storytelling, crafts and visual resistance.</p>
+      </div>
+      <div class="case-card">
+        <span>02 / CLIMATE</span>
+        <h4>Climate Learning</h4>
+        <p>Interactive learning activities designed to make climate concepts engaging for children.</p>
+      </div>
+      <div class="case-card">
+        <span>03 / ENGAGEMENT</span>
+        <h4>Youth Participation</h4>
+        <p>Community-focused activities that use creativity to encourage participation and awareness.</p>
+      </div>
+    </div>
+
+    <div class="tags">
+      <span class="tag">Community engagement</span>
+      <span class="tag">Visual storytelling</span>
+      <span class="tag">Youth initiatives</span>
+      <span class="tag">Creative advocacy</span>
+    </div>
+  </article>
+</section>
+
+<section class="section case-study" id="red-window">
+  <div class="label">03 / Academic marketing case study · MKT460</div>
+
+  <div class="case-top">
+    <div>
+      <h2 class="heading">Red Window<br><em>Café.</em></h2>
+      <p class="case-intro">A strategic marketing project exploring how a café brand can expand its offerings, connect with different customer segments and create a stronger market position. The report includes product concepts, audience strategy, integrated marketing communication, distribution and sustainability recommendations.</p>
+    </div>
+    <div>
+      <div class="case-meta">
+        <div class="meta"><small>Course</small><strong>Strategic Marketing</strong></div>
+        <div class="meta"><small>Project</small><strong>MKT460</strong></div>
+        <div class="meta"><small>Semester</small><strong>Summer 2025</strong></div>
+        <div class="meta"><small>Format</small><strong>Group project</strong></div>
+      </div>
+      <p class="disclaimer">Academic group project — selected strategic and campaign-planning work from the final report.</p>
+    </div>
+  </div>
+
+  <div class="case-block">
+    <h3>More than a café concept.</h3>
+    <p>The project explored brand and product development opportunities for Red Window Café, including new product propositions, customer segments, promotional planning and distribution. The aim was to connect the café's experience with the needs of different customer groups.</p>
+
+    <div class="case-cards">
+      <div class="case-card">
+        <span>PRODUCT CONCEPT</span>
+        <h4>Sunshine by Red Window</h4>
+        <p>A breakfast-focused product proposition built around fresh meals, attractive presentation and a positive morning experience.</p>
+      </div>
+      <div class="case-card">
+        <span>PRODUCT CONCEPT</span>
+        <h4>Little Bite</h4>
+        <p>A healthier food proposition exploring wellbeing, portion options and responsible consumption.</p>
+      </div>
+      <div class="case-card">
+        <span>STUDENT SUB-BRAND</span>
+        <h4>The Little Window</h4>
+        <p>A student-focused concept offering affordable snacks and meals, a student zone and opportunities for study and social activities.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-block">
+    <h3>The Little Window campaign.</h3>
+    <p>A student-focused sub-brand concept designed around affordability, convenience and belonging. The campaign direction positioned the café as a place where students could study, eat and spend time together.</p>
+    <div class="project-art art-red" style="margin-top:25px">
+      <div class="eyebrow">Student sub-brand campaign</div>
+      <div class="art-title">LITTLE PRICE.<br><em>BIG MOMENTS.</em></div>
+      <div class="eyebrow">Little Window — For Every Student</div>
+    </div>
+  </div>
+
+  <div class="case-block">
+    <h3>Integrated marketing communication.</h3>
+    <p>The report proposed a platform-specific content approach to reach students and café audiences. It included influencer-led lifestyle storytelling and a student-focused campaign across social platforms.</p>
+
+    <div class="storyboard">
+      <div class="story">
+        <h4>Influencer-led café lifestyle</h4>
+        <p>Instagram Reels as the main platform, supported by TikTok, Facebook recap photos and Snapchat behind-the-scenes content. The storyboard featured café atmosphere, latte art, food, friends and lifestyle moments.</p>
+      </div>
+      <div class="story">
+        <h4>Little Window for students</h4>
+        <p>Instagram Reels, TikTok and Snapchat Stories, with a Facebook launch announcement. The concept used affordable menu highlights, student moments, breakfast platters and a playful AR filter idea.</p>
+      </div>
+      <div class="story">
+        <h4>Audience connection</h4>
+        <p>Relatable student situations, group experiences and accessible offers were used as creative directions to make the brand relevant to young audiences.</p>
+      </div>
+      <div class="story">
+        <h4>Content planning</h4>
+        <p>Storyboards mapped the opening hook, visual sequence, platform formats and closing message for each proposed campaign.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-block">
+    <h3>Distribution & customer experience.</h3>
+    <p>The proposed distribution strategy combined the flagship café, a dedicated student offering, seasonal pop-ups, delivery partnerships and corporate catering. The report also explored the four-point navigation model: Reach, Affiliation, Richness and Range.</p>
+    <div class="tags">
+      <span class="tag">Direct distribution</span>
+      <span class="tag">Delivery channels</span>
+      <span class="tag">Pop-up cafés</span>
+      <span class="tag">Corporate catering</span>
+      <span class="tag">Relationship marketing</span>
+    </div>
+  </div>
+
+  <div class="case-block">
+    <h3>Marketing with sustainability in mind.</h3>
+    <p>The report connected proposed café practices with responsible consumption and environmental goals. These included separating organic and plastic waste, exploring composting and recycling partnerships, and using more sustainable packaging.</p>
+    <div class="tags">
+      <span class="tag">SDG 11</span>
+      <span class="tag">SDG 12</span>
+      <span class="tag">SDG 13</span>
+      <span class="tag">Sustainable marketing</span>
+    </div>
+  </div>
+
+  <div class="case-block">
+    <h3>What this project demonstrates.</h3>
+    <div class="case-cards">
+      <div class="case-card">
+        <span>STRATEGY</span>
+        <h4>Brand thinking</h4>
+        <p>Product propositions, segmentation and positioning.</p>
+      </div>
+      <div class="case-card">
+        <span>COMMUNICATION</span>
+        <h4>Campaign planning</h4>
+        <p>Platform selection, content storyboards and promotional ideas.</p>
+      </div>
+      <div class="case-card">
+        <span>BUSINESS</span>
+        <h4>Market planning</h4>
+        <p>Distribution, customer relationships and sustainability recommendations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section experience">
+  <div class="label">04 / Experience & involvement</div>
+  <div class="experience-grid">
+    <div>
+      <h2 class="heading">Learning<br>by doing.</h2>
+    </div>
+    <div>
+      <div class="experience-item">
+        <h3>Hot Plate</h3>
+        <p>FIFA campaign content creation and digital marketing activities.</p>
+      </div>
+      <div class="experience-item">
+        <h3>Kashful Foundation</h3>
+        <p>Volunteer participation in creative, youth and community initiatives.</p>
+      </div>
+      <div class="experience-item">
+        <h3>NSU Marketing & Communications</h3>
+        <p>Student club social media design and content team involvement.</p>
+      </div>
+      <div class="experience-item">
+        <h3>Restaurant Social Media</h3>
+        <p>Content planning and social media management experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="label">05 / The creative toolkit</div>
+  <h2 class="heading">Things I love<br><em>working with.</em></h2>
+  <div class="skills-grid">
+    <div class="skill"><span>01</span><h3>Brand Storytelling</h3></div>
+    <div class="skill"><span>02</span><h3>Content Strategy</h3></div>
+    <div class="skill"><span>03</span><h3>Social Media</h3></div>
+    <div class="skill"><span>04</span><h3>Campaign Planning</h3></div>
+    <div class="skill"><span>05</span><h3>Creative Direction</h3></div>
+    <div class="skill"><span>06</span><h3>Research</h3></div>
+    <div class="skill"><span>07</span><h3>Communication</h3></div>
+    <div class="skill"><span>08</span><h3>Marketing Strategy</h3></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="label">06 / The next chapter</div>
+  <h2>LET'S MAKE<br><em>something</em><br>MATTER.</h2>
+  <p>Have a project, an idea or an opportunity? Let's connect.</p>
+  <div class="contact-links">
+    <a href="mailto:your-email@example.com">Email me</a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Madhumoti</span>
+  <span>Made with curiosity & creativity.</span>
+</footer>
 
 </body>
 </html>
